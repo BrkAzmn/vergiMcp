@@ -1,0 +1,31 @@
+swagger: "2.0"
+info:
+  title: Turkiye Vergi MCP
+  description: Resmi GIB kaynakli vergi arastirmasi ve hesaplama MCP sunucusu
+  version: 1.1.0
+host: vergi-mcp.example.com
+basePath: /
+schemes:
+  - https
+consumes:
+  - application/json
+produces:
+  - application/json
+securityDefinitions:
+  apiKey:
+    type: apiKey
+    in: header
+    name: X-API-Key
+security:
+  - apiKey: []
+paths:
+  /mcp:
+    post:
+      summary: Turkiye Vergi MCP Streamable HTTP endpointi
+      operationId: InvokeMCP
+      x-ms-agentic-protocol: mcp-streamable-1.0
+      responses:
+        "200":
+          description: Basarili MCP yaniti
+        "401":
+          description: API anahtari eksik veya gecersiz

@@ -9,13 +9,22 @@ from datetime import UTC, date, datetime
 from importlib.resources import files
 from typing import Literal
 
+import uvicorn
 from mcp.server.fastmcp import FastMCP
 from mcp.server.fastmcp.exceptions import ToolError
 from mcp.types import ToolAnnotations
+from starlette.requests import Request
+from starlette.responses import JSONResponse
 
 from vergi_mcp import __version__
 from vergi_mcp.clients.gib import GibClient, GibClientError
 from vergi_mcp.config import get_settings
+from vergi_mcp.http_security import (
+    is_loopback_host,
+    secure_http_app,
+    transport_security_for,
+    validate_http_settings,
+)
 from vergi_mcp.models import LEGAL_DISCLAIMER, HealthResult
 from vergi_mcp.services.calculations import (
     KDVCalculationResult,
@@ -82,7 +91,23 @@ mcp = FastMCP(
     streamable_http_path="/mcp",
     stateless_http=True,
     json_response=True,
+    transport_security=transport_security_for(settings),
 )
+
+
+@mcp.custom_route(  # type: ignore[untyped-decorator]
+    "/healthz", methods=["GET"], include_in_schema=False
+)
+async def healthz(_request: Request) -> JSONResponse:
+    """Azure probe'lari icin dis servisten bagimsiz saglik endpoint'i."""
+
+    return JSONResponse(
+        {
+            "status": "ok",
+            "service": "vergi-mcp",
+            "version": __version__,
+        }
+    )
 
 
 @mcp.tool(title="Sunucu saglik kontrolu", annotations=READ_ONLY_LOCAL)
@@ -416,14 +441,24 @@ def main() -> None:
 
 
 def main_http() -> None:
-    """Kimlik dogrulamasiz, yalnizca loopback Streamable HTTP sunucusunu baslatir."""
+    """Yerel veya API anahtariyla korunan Streamable HTTP sunucusunu baslatir."""
 
     _configure_logging()
-    if settings.http_host not in {"127.0.0.1", "localhost", "::1"}:
-        raise RuntimeError(
-            "Kimlik dogrulamasiz HTTP sunucusu yalnizca loopback adresinde calistirilabilir"
+    validate_http_settings(settings)
+    if not is_loopback_host(settings.http_host) and not settings.allowed_hosts:
+        logger.warning(
+            "VERGI_MCP_ALLOWED_HOSTS ayarlanmadi; API anahtari etkin ancak Host "
+            "allowlist korumasi devre disi"
         )
-    mcp.run(transport="streamable-http")
+    app = secure_http_app(mcp.streamable_http_app(), settings)
+    uvicorn.run(
+        app,
+        host=settings.http_host,
+        port=settings.http_port,
+        log_level=settings.log_level.lower(),
+        proxy_headers=True,
+        server_header=False,
+    )
 
 
 if __name__ == "__main__":

@@ -337,6 +337,19 @@ def test_local_file_must_be_inside_allowed_directory(tmp_path: Path) -> None:
         validate_invoice_xml(file_path=target, settings=settings_for(allowed))
 
 
+def test_local_file_input_can_be_disabled_for_remote_deployment(tmp_path: Path) -> None:
+    target = tmp_path / "invoice.xml"
+    target.write_text(valid_invoice_xml(), encoding="utf-8")
+    settings = Settings(
+        _env_file=None,
+        allow_file_input=False,
+        allowed_input_dirs=[tmp_path],
+    )
+
+    with pytest.raises(InvoiceInputError, match="devre disi"):
+        validate_invoice_xml(file_path=target, settings=settings)
+
+
 def test_valid_turkish_csv_with_localized_numbers(tmp_path: Path) -> None:
     csv_path = tmp_path / "invoices.csv"
     write_valid_csv(csv_path)

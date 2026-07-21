@@ -7,11 +7,13 @@ import os
 import subprocess
 import sys
 
+import httpx
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 PORT = 8765
 URL = f"http://127.0.0.1:{PORT}/mcp"
+API_KEY = "smoke-test-vergi-mcp-key-0123456789abcdef"
 
 
 async def call_server() -> None:
@@ -19,7 +21,12 @@ async def call_server() -> None:
     for _ in range(30):
         try:
             async with (
-                streamable_http_client(URL) as (read_stream, write_stream, _),
+                httpx.AsyncClient(headers={"X-API-Key": API_KEY}) as http_client,
+                streamable_http_client(URL, http_client=http_client) as (
+                    read_stream,
+                    write_stream,
+                    _,
+                ),
                 ClientSession(read_stream, write_stream) as session,
             ):
                 await session.initialize()
@@ -29,7 +36,7 @@ async def call_server() -> None:
                 )
                 if result.isError or len(tools.tools) < 10:
                     raise RuntimeError("MCP HTTP arac sozlesmesi beklenen sonucu vermedi")
-                print(f"HTTP MCP OK: {len(tools.tools)} tools, {URL}")
+                print(f"HTTP MCP OK: {len(tools.tools)} tools, API key etkin, {URL}")
                 return
         except Exception as exc:  # Sunucunun acilmasini kisa sure bekler.
             last_error = exc
@@ -41,6 +48,7 @@ def main() -> None:
     environment = os.environ.copy()
     environment["VERGI_MCP_HTTP_HOST"] = "127.0.0.1"
     environment["VERGI_MCP_HTTP_PORT"] = str(PORT)
+    environment["VERGI_MCP_API_KEY"] = API_KEY
     process = subprocess.Popen(
         [sys.executable, "-c", "from vergi_mcp.server import main_http; main_http()"],
         env=environment,
