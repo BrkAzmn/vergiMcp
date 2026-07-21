@@ -317,6 +317,10 @@ def _mask_identifier(value: str) -> str:
 
 
 def _safe_read_file(file_path: str | Path, settings: Settings) -> bytes:
+    if not settings.allow_file_input:
+        raise InvoiceInputError(
+            "Sunucuda dosya yolu girdisi devre disi; xml_icerigi veya base64_xml kullanin"
+        )
     try:
         candidate = Path(file_path).expanduser().resolve(strict=True)
     except (OSError, RuntimeError) as exc:

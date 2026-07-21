@@ -131,9 +131,14 @@ uv run vergi-mcp-http
 ```
 
 Endpoint `http://127.0.0.1:8000/mcp` olur. Kimlik doğrulamasız HTTP taşıması
-güvenlik nedeniyle yalnızca loopback adresinde başlatılır. Özellikle mükellef veya
-fatura verisi işlenecekse sunucuyu doğrudan internete açmayın. Uzak dağıtım için
-OAuth/token doğrulaması, TLS, erişim kaydı ve veri saklama politikası ekleyin.
+güvenlik nedeniyle yalnızca loopback adresinde başlatılır. `VERGI_MCP_API_KEY`
+tanımlanırsa aynı endpoint `X-API-Key` veya `Authorization: Bearer` başlığıyla
+korunur.
+
+Azure Container Apps dağıtımı için Docker imajı `0.0.0.0:8000` üzerinde çalışır,
+`/healthz` sağlık endpoint’i sunar ve API anahtarı olmadan uzak bind’i reddeder.
+Anahtarı hiçbir zaman GitHub’a yazmayın; Azure Container Apps Secret olarak
+saklayın. Tam kurulum: [`docs/AZURE_DEPLOYMENT.md`](docs/AZURE_DEPLOYMENT.md).
 
 ## Yapılandırma
 
@@ -148,7 +153,12 @@ Tüm değişkenler `VERGI_MCP_` önekini kullanır. Örnekler
 | `VERGI_MCP_MAX_INPUT_BYTES` | `10485760` | Azami fatura boyutu |
 | `VERGI_MCP_MAX_INVOICE_ROWS` | `10000` | Azami tablo satırı |
 | `VERGI_MCP_HTTP_HOST` | `127.0.0.1` | Yerel HTTP bind adresi |
-| `VERGI_MCP_HTTP_PORT` | `8000` | Yerel HTTP portu |
+| `VERGI_MCP_HTTP_PORT` | `8000` | HTTP portu; `PORT` ve `SERVER_PORT` da desteklenir |
+| `VERGI_MCP_REMOTE_ENABLED` | `false` | Non-loopback bind için açık onay |
+| `VERGI_MCP_API_KEY` | boş | Uzak kullanımda zorunlu, en az 32 karakter |
+| `VERGI_MCP_ALLOWED_HOSTS` | boş | Virgülle ayrılmış tam Host allowlist’i |
+| `VERGI_MCP_ALLOWED_ORIGINS` | boş | İsteğe bağlı Origin allowlist’i |
+| `VERGI_MCP_ALLOW_FILE_INPUT` | `true` | Uzak dağıtımda `false` olmalıdır |
 | `VERGI_MCP_LOG_LEVEL` | `INFO` | stderr log seviyesi |
 
 ## Test ve kalite kontrolleri
@@ -171,6 +181,7 @@ GİB yanıt normalizasyonunu ve MCP’nin bellek içi araç sözleşmelerini kap
 src/vergi_mcp/
 ├── server.py                 MCP araç, kaynak ve prompt kayıtları
 ├── config.py                 Ortam ayarları ve dosya erişim sınırları
+├── http_security.py          API anahtarı ve HTTP dağıtım güvenliği
 ├── clients/gib.py            GİB HTTP adaptörü, retry ve önbellek
 ├── services/mevzuat.py       Mevzuat/özelge/değişiklik araması
 ├── services/calendar.py      Canlı vergi takvimi

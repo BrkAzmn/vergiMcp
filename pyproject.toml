@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "vergi-mcp"
-version = "1.0.0"
+version = "1.1.0"
 description = "Resmi kaynakli Turkiye vergi arastirmasi ve hesaplama MCP sunucusu"
 readme = "README.md"
 requires-python = ">=3.11,<3.15"
@@ -28,6 +28,8 @@ dependencies = [
   "openpyxl>=3.1,<4",
   "pydantic>=2.11,<3",
   "pydantic-settings>=2.7,<3",
+  "starlette>=0.46,<2",
+  "uvicorn>=0.34,<1",
 ]
 
 [project.optional-dependencies]
