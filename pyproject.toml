@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "vergi-mcp"
+version = "1.0.0"
+description = "Resmi kaynakli Turkiye vergi arastirmasi ve hesaplama MCP sunucusu"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+license = { text = "MIT" }
+authors = [{ name = "Vergi MCP Contributors" }]
+keywords = ["mcp", "vergi", "gib", "turkey", "tax"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Typing :: Typed",
+]
+dependencies = [
+  "beautifulsoup4>=4.13,<5",
+  "defusedxml>=0.7.1,<1",
+  "httpx>=0.28,<1",
+  "mcp>=1.28.1,<2",
+  "openpyxl>=3.1,<4",
+  "pydantic>=2.11,<3",
+  "pydantic-settings>=2.7,<3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "mcp[cli]>=1.28.1,<2",
+  "mypy>=1.15,<2",
+  "pytest>=8.3,<10",
+  "pytest-cov>=6,<8",
+  "ruff>=0.11,<1",
+]
+
+[project.scripts]
+vergi-mcp = "vergi_mcp.server:main"
+vergi-mcp-http = "vergi_mcp.server:main_http"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vergi_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/vergi_mcp", "tests", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+addopts = "-ra --strict-config --strict-markers"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+branch = true
+source = ["vergi_mcp"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
+fail_under = 80
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["vergi_mcp"]

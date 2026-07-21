@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "currency": "TRY",
+  "coverage_start": "1998-07-09",
+  "daily_calculation_start": "2004-01-02",
+  "minimum_late_fee": "1.00",
+  "sources": [
+    {
+      "title": "Gecikme Zammı Oranları (6183 sayılı Kanunun 51. maddesi)",
+      "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Fyardim-kaynaklar%2Fyararli-bilgiler%2Fgecikme-zammi-orani.pdf",
+      "publisher": "T.C. Gelir İdaresi Başkanlığı"
+    },
+    {
+      "title": "6183 sayılı Amme Alacaklarının Tahsil Usulü Hakkında Kanun",
+      "url": "https://gib.gov.tr/mevzuat/kanun/442",
+      "publisher": "T.C. Gelir İdaresi Başkanlığı"
+    },
+    {
+      "title": "Tahsilat Genel Tebliği (Seri: A Sıra No: 1)",
+      "url": "https://cdn.gib.gov.tr/api/gibportal-file/file/getFileResources?objectKey=arsiv%2Ffileadmin%2Fmevzuatek%2Feski%2FTahsilat_Genel_Tebligi_A1_01102024_1.pdf",
+      "publisher": "T.C. Gelir İdaresi Başkanlığı"
+    }
+  ],
+  "late_fee_monthly_rates": [
+    {
+      "effective_from": "1998-07-09",
+      "effective_to": "2000-01-19",
+      "monthly_rate_percent": "12",
+      "instrument": "Tahsilat Genel Tebliği Seri No: 403"
+    },
+    {
+      "effective_from": "2000-01-20",
+      "effective_to": "2000-12-01",
+      "monthly_rate_percent": "6",
+      "instrument": "Tahsilat Genel Tebliği Seri No: 408"
+    },
+    {
+      "effective_from": "2000-12-02",
+      "effective_to": "2001-03-28",
+      "monthly_rate_percent": "5",
+      "instrument": "Tahsilat Genel Tebliği Seri No: 411"
+    },
+    {
+      "effective_from": "2001-03-29",
+      "effective_to": "2002-01-30",
+      "monthly_rate_percent": "10",
+      "instrument": "2001/2175 sayılı Bakanlar Kurulu Kararı"
+    },
+    {
+      "effective_from": "2002-01-31",
+      "effective_to": "2003-11-11",
+      "monthly_rate_percent": "7",
+      "instrument": "2002/3550 sayılı Bakanlar Kurulu Kararı"
+    },
+    {
+      "effective_from": "2003-11-12",
+      "effective_to": "2004-01-01",
+      "monthly_rate_percent": "4",
+      "instrument": "2003/6345 sayılı Bakanlar Kurulu Kararı"
+    },
+    {
+      "effective_from": "2004-01-02",
+      "effective_to": "2005-03-01",
+      "monthly_rate_percent": "4",
+      "instrument": "5035 sayılı Kanunun 4. maddesi"
+    },
+    {
+      "effective_from": "2005-03-02",
+      "effective_to": "2006-04-20",
+      "monthly_rate_percent": "3",
+      "instrument": "2005/8551 sayılı Bakanlar Kurulu Kararı"
+    },
+    {
+      "effective_from": "2006-04-21",
+      "effective_to": "2009-11-18",
+      "monthly_rate_percent": "2.5",
+      "instrument": "2006/10302 sayılı Bakanlar Kurulu Kararı"
+    },
+    {
+      "effective_from": "2009-11-19",
+      "effective_to": "2010-10-18",
+      "monthly_rate_percent": "1.95",
+      "instrument": "2009/15565 sayılı Bakanlar Kurulu Kararı"
+    },
+    {
+      "effective_from": "2010-10-19",
+      "effective_to": "2018-09-04",
+      "monthly_rate_percent": "1.40",
+      "instrument": "2010/965 sayılı Bakanlar Kurulu Kararı"
+    },
+    {
+      "effective_from": "2018-09-05",
+      "effective_to": "2019-06-30",
+      "monthly_rate_percent": "2",
+      "instrument": "62 sayılı Cumhurbaşkanı Kararı"
+    },
+    {
+      "effective_from": "2019-07-01",
+      "effective_to": "2019-10-01",
+      "monthly_rate_percent": "2.5",
+      "instrument": "1266 sayılı Cumhurbaşkanı Kararı"
+    },
+    {
+      "effective_from": "2019-10-02",
+      "effective_to": "2019-12-29",
+      "monthly_rate_percent": "2",
+      "instrument": "1592 sayılı Cumhurbaşkanı Kararı"
+    },
+    {
+      "effective_from": "2019-12-30",
+      "effective_to": "2022-07-20",
+      "monthly_rate_percent": "1.6",
+      "instrument": "1947 sayılı Cumhurbaşkanı Kararı"
+    },
+    {
+      "effective_from": "2022-07-21",
+      "effective_to": "2023-11-13",
+      "monthly_rate_percent": "2.5",
+      "instrument": "5801 sayılı Cumhurbaşkanı Kararı"
+    },
+    {
+      "effective_from": "2023-11-14",
+      "effective_to": "2024-05-20",
+      "monthly_rate_percent": "3.5",
+      "instrument": "7782 sayılı Cumhurbaşkanı Kararı"
+    },
+    {
+      "effective_from": "2024-05-21",
+      "effective_to": "2025-11-12",
+      "monthly_rate_percent": "4.5",
+      "instrument": "8484 sayılı Cumhurbaşkanı Kararı"
+    },
+    {
+      "effective_from": "2025-11-13",
+      "effective_to": null,
+      "monthly_rate_percent": "3.7",
+      "instrument": "10556 sayılı Cumhurbaşkanı Kararı"
+    }
+  ]
+}
