@@ -9,7 +9,7 @@ Use the MCP server to search Turkish Revenue Administration (GİB) documents and
 Install [uv](https://docs.astral.sh/uv/) and Git. The project supports Python 3.11 through 3.14.
 
 ```sh
-git clone https://github.com/BrkAzmn/vergiMcp.git
+git clone --branch v1.0.0 https://github.com/BrkAzmn/vergiMcp.git
 cd vergiMcp
 uv run --locked vergi-fatura examples/ornek.csv
 uv run --locked vergi-fatura examples/hatali.csv --json

@@ -16,22 +16,36 @@ Bu proje şu yetenekleri tek sunucuda toplar:
 > müşavirlik hizmeti vermez. İşleme özgü sonuçlar güncel resmî metin ve yetkili
 > uzman tarafından doğrulanmalıdır.
 
+## PyPI ile kurulum
+
+Python 3.11–3.14 ile bir sanal ortamda çalıştırın.
+
+```sh
+python -m pip install vergi-mcp
+vergi-fatura --help
+```
+
+Yerel bir dosyayı denetlemek için dosyanın bulunduğu klasörde
+`vergi-fatura fatura.csv --json` çalıştırın. MCP istemcinizde komut olarak
+`vergi-mcp` kullanabilir veya [uv](https://docs.astral.sh/uv/) ile
+`uvx --python 3.13 vergi-mcp` çalıştırabilirsiniz.
+
 ## İlk deneme
 
-[English quick start](README.en.md) · [Katkı rehberi](CONTRIBUTING.md)
+[English quick start](https://github.com/BrkAzmn/vergiMcp/blob/v1.0.0/README.en.md) · [Katkı rehberi](https://github.com/BrkAzmn/vergiMcp/blob/v1.0.0/CONTRIBUTING.md)
 
 Git ve [uv](https://docs.astral.sh/uv/) ile aşağıdaki örneği çalıştırın.
 MCP istemcisi veya gerçek fatura gerekmez.
 
 ```sh
-git clone https://github.com/BrkAzmn/vergiMcp.git
+git clone --branch v1.0.0 https://github.com/BrkAzmn/vergiMcp.git
 cd vergiMcp
 uv run --locked vergi-fatura examples/ornek.csv
 ```
 
 İlk çalıştırmada bağımlılıklar indirilir. Denetim yerelde yapılır.
 İlk örnekte `Hata bulunmadı | csv | 1 satır` görmelisiniz.
-Şimdi tek bir tutarın değiştiği [ikinci dosyayı](examples/hatali.csv) deneyin.
+Şimdi tek bir tutarın değiştiği [ikinci dosyayı](https://github.com/BrkAzmn/vergiMcp/blob/v1.0.0/examples/hatali.csv) deneyin.
 
 ```sh
 uv run --locked vergi-fatura examples/hatali.csv --json
@@ -173,7 +187,7 @@ OAuth/token doğrulaması, TLS, erişim kaydı ve veri saklama politikası ekley
 ## Yapılandırma
 
 Tüm değişkenler `VERGI_MCP_` önekini kullanır. Örnekler
-[`.env.example`](.env.example) dosyasındadır.
+[`.env.example`](https://github.com/BrkAzmn/vergiMcp/blob/v1.0.0/.env.example) dosyasındadır.
 
 | Değişken | Varsayılan | Açıklama |
 |---|---:|---|
@@ -232,4 +246,4 @@ Hesaplama oranları sürümlü yerel veridir. Oran dosyası güncellenirken:
 
 ## Lisans
 
-[MIT](LICENSE)
+[MIT](https://github.com/BrkAzmn/vergiMcp/blob/v1.0.0/LICENSE)
