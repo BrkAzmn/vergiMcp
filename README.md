@@ -16,12 +16,47 @@ Bu proje şu yetenekleri tek sunucuda toplar:
 > müşavirlik hizmeti vermez. İşleme özgü sonuçlar güncel resmî metin ve yetkili
 > uzman tarafından doğrulanmalıdır.
 
-## Hızlı başlangıç
+## İlk deneme
+
+[English quick start](README.en.md) · [Katkı rehberi](CONTRIBUTING.md)
+
+Git ve [uv](https://docs.astral.sh/uv/) ile aşağıdaki örneği çalıştırın.
+MCP istemcisi veya gerçek fatura gerekmez.
+
+```sh
+git clone https://github.com/BrkAzmn/vergiMcp.git
+cd vergiMcp
+uv run --locked vergi-fatura examples/ornek.csv
+```
+
+İlk çalıştırmada bağımlılıklar indirilir. Denetim yerelde yapılır.
+İlk örnekte `Hata bulunmadı | csv | 1 satır` görmelisiniz.
+Şimdi tek bir tutarın değiştiği [ikinci dosyayı](examples/hatali.csv) deneyin.
+
+```sh
+uv run --locked vergi-fatura examples/hatali.csv --json
+```
+
+İkinci satırda 100,00 × %20 işleminin sonucu 20,00 iken dosyada 19,00 yazıyor.
+Raporda `KDV_ARITHMETIC_MISMATCH` ve `row[2]/vat_amount` görünür.
+Komut bu örnekte bilerek 1 döndürür.
+
+| Çıkış kodu | Anlamı |
+|---|---|
+| 0 | Denetim tamamlandı, hata yok. Uyarılar olabilir. |
+| 1 | Denetim tamamlandı ve en az bir hata bulundu. |
+| 2 | Girdi, erişim veya ayar hatası nedeniyle denetim yapılamadı. |
+
+XML, CSV ve XLSX için aynı komutu kullanın. Rapor standart çıktıya,
+girdi hataları standart hata akışına yazılır. [Dosya erişim kuralları](#fatura-denetimi)
+komut satırı için de geçerlidir. Raporları paylaşmadan önce hassas alanları temizleyin.
+
+## MCP sunucusunu çalıştırma
 
 Gereksinimler: Python 3.11–3.14 ve [uv](https://docs.astral.sh/uv/).
 
 ```powershell
-uv sync --native-tls --extra dev
+uv sync --locked
 uv run vergi-mcp
 ```
 
