@@ -2,21 +2,24 @@
 
 from __future__ import annotations
 
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Annotated
 
 from pydantic import BeforeValidator, Field, field_validator
-from pydantic_settings import BaseSettings, SettingsConfigDict
+from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
 
 def _split_paths(value: object) -> object:
     if isinstance(value, str):
+        if value.lstrip().startswith("["):
+            return json.loads(value)
         return [part.strip() for part in value.split(";") if part.strip()]
     return value
 
 
-PathList = Annotated[list[Path], BeforeValidator(_split_paths)]
+PathList = Annotated[list[Path], NoDecode, BeforeValidator(_split_paths)]
 
 
 class Settings(BaseSettings):

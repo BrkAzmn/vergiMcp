@@ -40,6 +40,7 @@ dev = [
 ]
 
 [project.scripts]
+vergi-fatura = "vergi_mcp.cli:main"
 vergi-mcp = "vergi_mcp.server:main"
 vergi-mcp-http = "vergi_mcp.server:main_http"
 

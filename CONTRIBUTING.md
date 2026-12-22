@@ -7,7 +7,7 @@ ekleyin; blog veya ikincil özetleri normatif kaynak olarak kullanmayın.
 Göndermeden önce:
 
 ```powershell
-uv sync --native-tls --extra dev
+uv sync --locked --extra dev
 uv run ruff check .
 uv run mypy src
 uv run pytest --cov=vergi_mcp
