@@ -10,6 +10,7 @@ from vergi_mcp.services.calendar import vergi_takvimi_getir
 
 
 class FakeCalendarClient:
+    title = "Katma Deger Vergisinin Beyan ve Odemesi"
     settings = SimpleNamespace(gib_site_base_url="https://gib.gov.tr")
 
     async def post_json(
@@ -21,7 +22,7 @@ class FakeCalendarClient:
             "resultContainer": [
                 {
                     "id": 1,
-                    "title": "Katma Deger Vergisinin Beyan ve Odemesi",
+                    "title": self.title,
                     "description": "Haziran 2026 KDV",
                     "startdate": "2026-07-01T00:00:00",
                     "stopdate": "2026-07-27T00:00:00",
@@ -68,3 +69,20 @@ async def test_calendar_rejects_overlong_range() -> None:
             date(2026, 7, 1),
             client=FakeCalendarClient(),  # type: ignore[arg-type]
         )
+
+
+@pytest.mark.anyio
+async def test_ics_folds_long_utf8_titles_without_losing_text() -> None:
+    client = FakeCalendarClient()
+    client.title = "A" * 66 + "Ödeme günü " * 15 + "📅"
+    result = await vergi_takvimi_getir(
+        date(2026, 7, 27),
+        date(2026, 7, 27),
+        ics_olustur=True,
+        client=client,  # type: ignore[arg-type]
+    )
+
+    assert result.ics is not None
+    assert all(len(line.encode("utf-8")) <= 75 for line in result.ics.split("\r\n"))
+    unfolded = result.ics.replace("\r\n ", "")
+    assert f"SUMMARY:{client.title}\r\n" in unfolded
