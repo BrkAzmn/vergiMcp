@@ -209,7 +209,7 @@ def _to_ics(events: list[TaxCalendarEvent]) -> str:
             ]
         )
     lines.append("END:VCALENDAR")
-    return "\r\n".join(lines) + "\r\n"
+    return "\r\n".join(_ics_fold(line) for line in lines) + "\r\n"
 
 
 def _ics_escape(value: str) -> str:
@@ -220,3 +220,21 @@ def _ics_escape(value: str) -> str:
         .replace("\r", "")
         .replace("\n", "\\n")
     )
+
+
+def _ics_fold(line: str) -> str:
+    """Fold at 75 octets including continuation whitespace (RFC 5545 §3.1)."""
+    if len(line.encode("utf-8")) <= 75:
+        return line
+
+    parts: list[str] = []
+    start = size = 0
+    for index, character in enumerate(line):
+        width = len(character.encode("utf-8"))
+        if size + width > 75:
+            parts.append(line[start:index])
+            start = index
+            size = 1  # Leading space on the continuation line.
+        size += width
+    parts.append(line[start:])
+    return "\r\n ".join(parts)
